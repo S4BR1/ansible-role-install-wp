@@ -1,0 +1,12 @@
+---
+- name: uninstall apache
+  hosts: all
+
+
+
+  tasks:
+    - name: Uninstallation Apache2
+      ansible.builtin.package:
+        name: apache2
+        state: absent
+      

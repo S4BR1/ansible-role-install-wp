@@ -1,0 +1,26 @@
+---
+- name: Creation et execution d'un script
+  hosts: all
+  become: true
+
+  tasks:
+
+    - name: Créer le script /root/script1.sh
+      copy:
+        dest: /root/script1.sh
+        mode: '0755'
+        content: |
+          #!/bin/bash
+          touch /root/test1
+
+    - name: Exécuter le script
+      shell: /root/script1.sh
+
+    - name: Vérifier la création du fichier /root/test1
+      stat:
+        path: /root/test1
+      register: fichier_test
+
+    - name: Afficher le résultat
+      debug:
+        msg: "Le fichier /root/test1 existe: {{ fichier_test.stat.exists }}"

@@ -1,0 +1,25 @@
+---
+- name: Apache condition
+  hosts: all
+
+  tasks:
+
+    - name: Installer Apache si ce n'est pas le cas
+      apt:
+        name: apache2
+        state: present
+      when: ansible_facts['os_family'] == "Debian"
+
+    - name: Afficher un message   
+      debug:
+        msg: "Apache n'est pas installé, installation en cours..."
+    
+    - name: Afficher un message
+      debug:
+        msg: "Le service Apache est installé."
+      when: ansible_facts['os_family'] == "Debian" and ansible_facts['packages']['apache2'] is defined
+
+    - name: Message si Apache déjà présent
+      debug:
+        msg: "Le service Apache est déjà installé."
+      when: ansible_facts['os_family'] == "Debian" and ansible_facts['packages']['apache2'] is defined

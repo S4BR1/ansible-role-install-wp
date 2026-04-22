@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+---
+
+- import_tasks: packages.yml
+- import_tasks: services.yml
+- import_tasks: mariadb.yml
+- import_tasks: wordpress.yml

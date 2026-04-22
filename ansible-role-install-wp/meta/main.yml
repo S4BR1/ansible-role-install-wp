@@ -1,0 +1,6 @@
+galaxy_info:
+  role_name: wordpress
+  author: Sabri ABID
+  description: Déploiement automatisé de WordPress avec MariaDB
+  license: MIT
+  min_ansible_version: 2.9

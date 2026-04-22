@@ -1,0 +1,14 @@
+---
+- name: Gestion des permissions du fichier /root/vinci
+  hosts: all
+  become: true
+  tasks:
+    - name: Créer le fichier /root/vinci
+      file:
+        path: /root/vinci
+        state: touch
+
+    - name: Modifier les permissions (écriture pour tous)
+      file:
+        path: /root/vinci
+        mode: '0666'

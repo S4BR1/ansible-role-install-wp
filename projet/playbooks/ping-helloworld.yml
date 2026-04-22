@@ -1,0 +1,11 @@
+---
+- name: ping hello world
+  hosts: all
+
+  tasks:
+    - name: connectivity test
+      ping:
+
+    - name: Hello World
+      debug:
+        msg: "Hello World"

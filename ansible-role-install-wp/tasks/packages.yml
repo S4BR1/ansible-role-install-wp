@@ -1,0 +1,15 @@
+- name: Mise à jour du cache APT
+  apt:
+    update_cache: yes
+
+- name: Installation des paquets nécessaires
+  apt:
+    name:
+      - apache2
+      - php
+      - libapache2-mod-php
+      - php-mysql
+      - mariadb-server
+      - wget
+      - unzip
+    state: present

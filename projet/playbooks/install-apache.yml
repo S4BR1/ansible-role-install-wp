@@ -1,0 +1,9 @@
+---
+- name: install apache
+  hosts: all
+
+  tasks:
+    - name: Installation Apache2
+      ansible.builtin.package:
+        name: apache2
+        state: latest

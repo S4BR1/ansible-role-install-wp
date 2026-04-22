@@ -1,0 +1,9 @@
+- name: Démarrer Apache
+  service:
+    name: apache2
+    state: restarted
+
+- name: Démarrer MariaDB sans systemd
+  shell: mysqld_safe --datadir=/var/lib/mysql &
+  async: 10
+  poll: 0

@@ -1,0 +1,7 @@
+---
+- name: playbook ping
+  hosts: all
+
+  tasks:
+    - name: connectivity test
+      ping:

@@ -1,0 +1,27 @@
+---
+- name: Installer et démarrer Apache sur Ubuntu et Rocky
+  hosts: all
+  become: yes
+  gather_facts: yes
+
+  vars:
+    # Détection automatique du package selon l'OS
+    apache_pkg: "{{ 'apache2' if ansible_facts.os_family == 'Debian' else 'httpd' }}"
+    apache_service: "{{ apache_pkg }}"
+
+  tasks:
+
+    - name: Installer Apache
+      ansible.builtin.package:
+        name: "{{ apache_pkg }}"
+        state: present
+
+    - name: Vérifier que le service Apache est démarré et activé
+      ansible.builtin.service:
+        name: "{{ apache_pkg }}"
+        state: started
+        enabled: yes
+
+    - name: Afficher le statut final
+      debug:
+        msg: "Apache ({{ apache_pkg }}) est maintenant installé et fonctionnel."

@@ -1,0 +1,13 @@
+- name: Exercice 13 - Utiliser le module command et shell
+  hosts: client1
+  become: true
+
+  tasks:
+
+    - name: Test avec le module shell pour afficher les informations de l'utilisateur root
+      shell: cat /etc/passwd | grep root
+      register: result_shell
+
+    - name: Afficher le résultat du module shell
+      debug:
+        var: result_shell.stdout

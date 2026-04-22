@@ -1,0 +1,37 @@
+- name: Supprimer la page Apache par défaut
+  file:
+    path: /var/www/html/index.html
+    state: absent
+
+- name: Télécharger WordPress
+  get_url:
+    url: "{{ wordpress_url }}"
+    dest: /tmp/wordpress.zip
+
+- name: Extraire WordPress
+  unarchive:
+    src: /tmp/wordpress.zip
+    dest: /var/www/html/
+    remote_src: yes
+
+- name: Déployer wp-config.php
+  template:
+    src: wp-config.php.j2
+    dest: "{{ wordpress_install_dir }}/wp-config.php"
+    owner: www-data
+    group: www-data
+    mode: '0640'
+
+- name: Déployer le vhost Apache
+  template:
+    src: wordpress.conf.j2
+    dest: /etc/apache2/sites-available/wordpress.conf
+  notify: Reload Apache
+
+- name: Activer le site WordPress
+  shell: a2ensite wordpress.conf
+  args:
+    creates: /etc/apache2/sites-enabled/wordpress.conf
+
+- name: Activer le module rewrite
+  shell: a2enmod rewrite

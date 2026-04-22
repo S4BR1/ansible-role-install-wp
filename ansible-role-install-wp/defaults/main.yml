@@ -1,0 +1,11 @@
+#SPDX-License-Identifier: MIT-0
+---
+
+
+wordpress_db_name: wordpress
+wordpress_db_user: sab
+wordpress_db_password: azerty123
+wordpress_db_root_password: azerty123
+
+wordpress_install_dir: /var/www/html/wordpress
+wordpress_url: https://wordpress.org/latest.zip

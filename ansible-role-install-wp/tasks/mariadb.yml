@@ -1,0 +1,19 @@
+- name: Définir le mot de passe root MariaDB
+  shell: >
+    mysql -e "ALTER USER 'root'@'localhost' IDENTIFIED BY '{{ wordpress_db_root_password }}';"
+  args:
+    creates: /root/.mariadb_root_configured
+
+- name: Créer un fichier témoin
+  file:
+    path: /root/.mariadb_root_configured
+    state: touch
+
+- name: Créer la base de données WordPress
+  shell: mysql -uroot -p{{ wordpress_db_root_password }} -e "CREATE DATABASE IF NOT EXISTS {{ wordpress_db_name }};"
+
+- name: Créer l'utilisateur WordPress
+  shell: mysql -uroot -p{{ wordpress_db_root_password }} -e "CREATE USER IF NOT EXISTS '{{ wordpress_db_user }}'@'localhost' IDENTIFIED BY '{{ wordpress_db_password }}';"
+
+- name: Donner les privilèges
+  shell: mysql -uroot -p{{ wordpress_db_root_password }} -e "GRANT ALL PRIVILEGES ON {{ wordpress_db_name }}.* TO '{{ wordpress_db_user }}'@'localhost'; FLUSH PRIVILEGES;"
